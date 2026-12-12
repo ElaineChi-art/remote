@@ -109,7 +109,7 @@ h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:36px 4px 12px}
 
   <div class="transport">
     <button data-c="阿聲上一首" aria-label="上一首"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-    <button class="pp" data-c="阿聲播放暫停" aria-label="播放或暫停"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l6-4.2V9.2zM14 5h2.5v14H14zm4 0h2.5v14H18z" opacity=".95"/></svg></button>
+    <button class="pp" data-c="阿聲播放暫停" aria-label="播放或暫停"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M4 5v14l9-7z"/><path d="M15 5h2.6v14H15zm4.4 0H22v14h-2.6z"/></svg></button>
     <button data-c="阿聲下一首" aria-label="下一首"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
   </div>
   <div class="vol">
@@ -189,7 +189,7 @@ const BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 function row(s,i){return `<div class="row"><img src="${esc(s.artworkUrl100)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.trackName)}</b><span>${esc(s.artistName)} · ${esc(s.collectionName||'')}</span></div><button class="act" data-al="${i}" aria-label="設為鬧鐘音樂">${BELL}</button><button class="act" data-p="${i}" aria-label="播放">${PLAY}</button></div>`}
 $('#ask').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').blur();
   $('#res').innerHTML='<p class="hint">在 Apple Music 搜尋中…</p>';
-  try{const d=await itunes({term:q,country:'tw',entity:'song',limit:'8'});found=d.results||[];
+  try{const d=await itunes({term:q,country:'tw',entity:'song',limit:'20'});const seen=new Set();found=(d.results||[]).filter(x=>{const k=(x.trackName+'|'+x.artistName).toLowerCase().replace(/\s*\(.*?\)/g,'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
     $('#res').innerHTML=found.length?found.map(row).join(''):'<p class="hint">找不到，換個寫法試試，例如加上歌手的英文名字。</p>';
   }catch(err){$('#res').innerHTML='<p class="hint">網路不通，稍後再試。</p>'}};
 $('#res').onclick=e=>{const p=e.target.closest('[data-p]'),a=e.target.closest('[data-al]');
