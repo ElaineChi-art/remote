@@ -92,7 +92,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
    <div class="al"><input type="time" id="at" value="07:00"><button class="go" id="setal">設定鬧鐘</button></div>
    <div class="days" id="days"></div>
    <div class="cur">鬧鐘音樂：<b id="almusic">（還沒選，響的是 iPhone 鬧鈴）</b><br>鬧鐘響時，鎖定畫面上按「停止」就能按掉，不用出聲。</div>
-   <div class="al" style="margin-top:10px"><button class="sm" id="pickal" style="flex:1">🎵 用上面搜尋結果當鬧鐘音樂</button><button class="sm" id="clock">打開時鐘</button></div>
+   <div class="al" style="margin-top:10px"><button class="sm" id="pickal" style="flex:1">🎵 用正在播放的歌當鬧鐘音樂</button><button class="sm" id="clock">打開時鐘</button></div>
   </div>
 
   <details class="sec"><summary>這台音箱還能做什麼（全部功能）</summary>
@@ -130,8 +130,7 @@ let found=[];
 $('#ask').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').blur();
   $('#res').innerHTML='<div class="hint">在 Apple Music 找「'+q.replace(/</g,'')+'」…</div>';
   try{
-    const r=await fetch('https://itunes.apple.com/search?'+new URLSearchParams({term:q,country:'tw',media:'music',entity:'song',limit:'6'}));
-    const d=await r.json();found=d.results||[];
+    const d=await itunes({term:q,country:'tw',entity:'song',limit:'6'});found=d.results||[];
     $('#res').innerHTML='';
     if(!found.length){$('#res').innerHTML='<div class="hint">找不到，換個寫法試試（例如加上歌手英文名）。</div>';return}
     found.forEach((s,i)=>{const el=document.createElement('div');el.className='r';
@@ -140,6 +139,12 @@ $('#ask').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(
       el.querySelector('button').onclick=()=>play(i);$('#res').append(el)});
   }catch(err){$('#res').innerHTML='<div class="hint">網路不通，稍後再試。</div>'}
 };
+// Apple 搜尋：先用 fetch，被瀏覽器擋就改用 JSONP（Apple 官方支援 callback）
+async function itunes(params){const u='https://itunes.apple.com/search?'+new URLSearchParams(params);
+  try{const r=await fetch(u);if(r.ok)return await r.json()}catch(e){}
+  return new Promise((ok,no)=>{const cb='cb'+Date.now();const sc=document.createElement('script');
+    window[cb]=d=>{delete window[cb];sc.remove();ok(d)};sc.onerror=()=>{sc.remove();no(new Error('net'))};
+    sc.src=u+'&callback='+cb;document.head.append(sc);setTimeout(()=>no(new Error('timeout')),12000)})}
 function songText(s){return s.trackName+' '+s.artistName}
 function play(i){const s=found[i];const now={t:s.trackName,a:s.artistName,img:s.artworkUrl100.replace('100x100','300x300')};LS.s('now',now);showNow(now);run('阿聲播放',songText(s))}
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c==='連音箱'?'阿聲連音箱':'阿聲控制',b.dataset.c));
@@ -150,7 +155,7 @@ $('#days').onchange=()=>LS.s('days',[...document.querySelectorAll('#days input:c
 $('#at').value=LS.g('at','07:00');$('#at').onchange=()=>LS.s('at',$('#at').value);
 $('#setal').onclick=()=>{const days=[...document.querySelectorAll('#days input:checked')].map(x=>D[+x.value]).join('');run('阿聲鬧鐘',$('#at').value+(days?' '+days:''))};
 const am=LS.g('alm',null);if(am)$('#almusic').textContent=am;
-$('#pickal').onclick=()=>{if(!found.length){toast('先在上面搜尋一首歌');$('#q').focus();return}const s=found[0];const t=s.trackName+' — '+s.artistName;LS.s('alm',t);$('#almusic').textContent=t;run('阿聲鬧鐘音樂',songText(s))};
+$('#pickal').onclick=()=>{const n=LS.g('now',null);if(!n){toast('先搜尋並播放一首歌');$('#q').focus();return}const t=n.t+' — '+n.a;LS.s('alm',t);$('#almusic').textContent=t;run('阿聲鬧鐘音樂',n.t+' '+n.a)};
 $('#clock').onclick=()=>location.href='clock-alarm://';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
