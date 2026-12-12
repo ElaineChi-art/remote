@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="theme-color" content="#0a0a0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="音箱遙控">
@@ -12,158 +12,211 @@
 <link rel="apple-touch-icon" href="icon180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#0b0b0f;--body:#1b1c22;--body2:#24252d;--key:#2e3039;--txt:#f2f3f7;--mut:#9a9cab;--acc:#ff4d6d;--ok:#3ddc97}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#23232d 0%,var(--bg) 60%);color:var(--txt);font:16px/1.45 -apple-system,"PingFang TC",sans-serif;min-height:100%}
-.remote{max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 24px)}
-.shell{background:linear-gradient(180deg,var(--body2),var(--body));border-radius:44px;padding:22px 20px 26px;box-shadow:0 30px 60px #0009, inset 0 1px 0 #ffffff14, inset 0 -2px 0 #0006}
-.led{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:0 6px 12px}
-.led i{width:8px;height:8px;border-radius:50%;background:#555;box-shadow:0 0 0 2px #0004}
-.led i.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
-.screen{background:#07080a;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;min-height:86px;box-shadow:inset 0 2px 8px #000c}
-.screen img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#222}
-.screen .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.screen .a{color:var(--mut);font-size:13px}
-.screen .info{min-width:0;flex:1}
-.ask{margin:16px 0 6px;display:flex;gap:8px}
-.ask input{flex:1;min-width:0;background:#0f1014;border:1px solid #33343d;color:var(--txt);border-radius:16px;padding:14px 14px;font-size:17px;outline:none}
-.ask input:focus{border-color:var(--acc)}
-.ask button{background:var(--acc);color:#fff;border:0;border-radius:16px;padding:0 18px;font-weight:700;font-size:16px}
-.hint{font-size:12px;color:var(--mut);margin:0 4px 10px}
-.results{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
-.r{display:flex;gap:10px;align-items:center;background:#15161b;border-radius:14px;padding:8px;border:1px solid #2a2b33}
-.r img{width:44px;height:44px;border-radius:8px}
-.r .info{flex:1;min-width:0}.r .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r .a{font-size:12px;color:var(--mut)}
-.r button{border:0;background:var(--acc);color:#fff;border-radius:999px;width:38px;height:38px;font-size:16px}
-.pad{position:relative;width:236px;height:236px;margin:22px auto 10px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a3c47,#25262e 70%);box-shadow:0 10px 24px #0008, inset 0 2px 0 #ffffff12}
-.pad button{position:absolute;border:0;background:none;color:var(--txt);font-size:26px;width:76px;height:76px;border-radius:50%}
-.pad button:active{background:#ffffff14}
-.pad .up{left:80px;top:2px}.pad .dn{left:80px;bottom:2px}.pad .lf{left:2px;top:80px}.pad .rt{right:2px;top:80px}
-.pad .ctr{left:58px;top:58px;width:120px;height:120px;background:radial-gradient(circle at 50% 35%,#ff6b85,var(--acc));box-shadow:0 8px 18px #ff4d6d55, inset 0 2px 0 #fff4;font-size:40px}
-.pad small{position:absolute;font-size:10px;color:var(--mut);width:76px;text-align:center}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.k{background:var(--key);border:0;color:var(--txt);border-radius:18px;padding:14px 6px;font-size:14px;box-shadow:0 4px 0 #15161b, inset 0 1px 0 #ffffff14}
-.k:active{transform:translateY(3px);box-shadow:0 1px 0 #15161b}
-.k b{display:block;font-size:22px;margin-bottom:2px}
-.sec{margin-top:22px;background:#15161b;border-radius:22px;padding:14px;border:1px solid #2a2b33}
-.sec h3{margin:0 0 10px;font-size:15px}
-.al{display:flex;gap:8px;align-items:center}
-.al input[type=time]{flex:1;background:#0f1014;border:1px solid #33343d;color:var(--txt);border-radius:12px;padding:10px;font-size:20px}
-.al button,.sm{background:var(--key);border:0;color:var(--txt);border-radius:12px;padding:12px 14px;font-size:14px}
-.al .go{background:var(--acc);color:#fff;font-weight:700}
-.days{display:flex;gap:6px;margin-top:10px}.days label{flex:1}.days input{display:none}
-.days span{display:block;text-align:center;padding:8px 0;border-radius:10px;background:#0f1014;border:1px solid #33343d;font-size:13px;color:var(--mut)}
-.days input:checked+span{background:#ff4d6d22;border-color:var(--acc);color:var(--txt)}
-.cur{font-size:13px;color:var(--mut);margin-top:10px}
-details{margin-top:14px}summary{cursor:pointer;font-weight:600}
-.feat{font-size:13.5px;color:#cfd1db}.feat li{margin:6px 0}.feat code{background:#0f1014;padding:1px 6px;border-radius:6px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#000d;border:1px solid #333;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90%}
-.setup{background:#2a1d10;border:1px solid #6b4a1d;border-radius:16px;padding:12px;font-size:13px;margin-bottom:12px;display:none}
+:root{
+  --bg:#0a0a0c; --card:rgba(255,255,255,.06); --card2:rgba(255,255,255,.1); --line:rgba(255,255,255,.08);
+  --t1:#fff; --t2:rgba(255,255,255,.62); --t3:rgba(255,255,255,.38);
+  --acc:#fa2d48; --ok:#30d158; --r:22px;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{background:var(--bg);color:var(--t1);font:17px/1.35 var(--f);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+#amb{position:fixed;inset:-20%;z-index:-1;background-size:cover;background-position:center;filter:blur(70px) saturate(1.6) brightness(.55);transform:scale(1.2);opacity:.9}
+#amb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,.2),rgba(10,10,12,.85) 60%,var(--bg))}
+.wrap{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 32px)}
+.room{display:flex;align-items:center;gap:12px;padding:10px 4px 18px}
+.room .dot{width:10px;height:10px;border-radius:50%;background:var(--t3);flex:none;transition:.3s}
+.room .dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.room h1{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.room p{font-size:13px;color:var(--t2)}
+.room .sp{flex:1}
+.icb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex:none}
+.icb:active{transform:scale(.92)}
+.art{aspect-ratio:1;width:100%;border-radius:14px;background:#1c1c1e center/cover;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.art.empty{display:grid;place-items:center;color:var(--t3)}
+.meta{display:flex;align-items:center;gap:10px;margin:22px 4px 0}
+.meta .tt{flex:1;min-width:0}
+.meta h2{font-size:21px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta p{font-size:17px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.transport{display:flex;align-items:center;justify-content:space-around;margin:26px 0 22px}
+.transport button{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;transition:transform .15s,background .2s}
+.transport button:active{transform:scale(.86);background:var(--card)}
+.transport .pp{width:84px;height:84px}
+.vol{display:flex;align-items:center;gap:12px;padding:0 4px}
+.vol svg{flex:none;opacity:.6}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:30px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--p,50%),rgba(255,255,255,.2) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:36px 4px 12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:12px;padding:0 12px;height:44px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.search input{flex:1;background:none;border:0;color:var(--t1);font:17px var(--f);outline:none;min-width:0;-webkit-appearance:none}
+.search input::placeholder{color:var(--t3)}
+.list{margin-top:8px}
+.row{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:.5px solid var(--line)}
+.row img{width:52px;height:52px;border-radius:8px;background:#222;flex:none}
+.row .tt{flex:1;min-width:0}
+.row b{display:block;font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row span{font-size:14px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.row .act{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.row .act:active{background:var(--card)}
+.hint{font-size:13px;color:var(--t3);padding:10px 4px}
+.recent{display:flex;gap:12px;overflow-x:auto;padding:2px 4px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.recent::-webkit-scrollbar{display:none}
+.recent button{flex:none;width:120px;text-align:left;scroll-snap-align:start}
+.recent img{width:120px;height:120px;border-radius:10px;background:#222;box-shadow:0 10px 20px -10px #000}
+.recent b{display:block;font-size:13px;font-weight:500;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent span{font-size:12px;color:var(--t2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border-radius:var(--r);padding:18px;backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px)}
+.time input{width:100%;background:none;border:0;color:var(--t1);font:300 56px/1.1 var(--f);letter-spacing:-.02em;outline:none;-webkit-appearance:none;text-align:left;padding:0}
+.time input::-webkit-date-and-time-value{text-align:left}
+.days{display:flex;justify-content:space-between;margin:14px 0 16px}
+.days label{position:relative}
+.days input{position:absolute;opacity:0}
+.days span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:14px;color:var(--t2);background:rgba(255,255,255,.07);transition:.2s}
+.days input:checked+span{background:var(--acc);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.btn:active{opacity:.8}
+.almusic{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:.5px solid var(--line)}
+.almusic img{width:44px;height:44px;border-radius:6px;background:#2a2a2e;flex:none}
+.almusic .tt{flex:1;min-width:0}
+.almusic small{display:block;font-size:12px;color:var(--t3)}
+.almusic b{font-weight:500;font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat{list-style:none;padding:0}
+.feat li{display:flex;gap:12px;padding:12px 0;border-bottom:.5px solid var(--line);font-size:15px;color:var(--t2)}
+.feat li:last-child{border:0}
+.feat li b{color:var(--t1);font-weight:600;display:block;margin-bottom:2px}
+.feat .ic{font-size:22px;width:30px;text-align:center;flex:none}
+.foot{font-size:12px;color:var(--t3);text-align:center;margin-top:28px;line-height:1.6}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translate(-50%,-160%);background:rgba(40,40,44,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:12px 18px;border-radius:999px;font-size:15px;z-index:9;transition:transform .35s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="remote">
- <div class="shell">
-  <div class="led"><i id="led"></i><span id="ledt">音箱：Elaine 房間（藍牙）</span></div>
-  <div class="setup" id="setup">第一次使用：這個遙控器要搭配 iPhone「捷徑」裡的「阿聲」捷徑才會動。已由 Claude 幫你建好；如果按下去出現「找不到捷徑」，請跟 Claude 說。</div>
-  <div class="screen">
-   <img id="art" alt="">
-   <div class="info"><div class="t" id="nt">還沒播放</div><div class="a" id="na">打字或按 🎤 說歌名</div></div>
-  </div>
-  <form class="ask" id="ask"><input id="q" placeholder="想聽什麼？例：小賈斯汀 Speed Demon" enterkeyhint="search" autocomplete="off"><button>找</button></form>
-  <div class="hint">打中文、英文、歌手、歌名都可以；鍵盤上的 🎤 可以用說的（iPhone 轉文字，不會聽錯就送出）。結果來自 Apple Music 曲庫。</div>
-  <div class="results" id="res"></div>
+<div id="amb"></div>
+<div class="wrap">
+  <header class="room">
+    <i class="dot" id="dot"></i>
+    <div><h1>Elaine 房間</h1><p>Google Home · 藍牙喇叭</p></div>
+    <span class="sp"></span>
+    <button class="icb" id="route" aria-label="選擇播放裝置" title="選擇播放裝置">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><path d="m12 15 5 6H7z"/></svg>
+    </button>
+  </header>
 
-  <div class="pad">
-   <button class="up" data-dv="10" aria-label="大聲">＋</button>
-   <button class="dn" data-dv="-10" aria-label="小聲">－</button>
-   <button class="lf" data-c="阿聲上一首" aria-label="上一首">⏮</button>
-   <button class="rt" data-c="阿聲下一首" aria-label="下一首">⏭</button>
-   <button class="ctr" data-c="阿聲播放暫停" aria-label="播放或暫停">⏯</button>
-  </div>
-  <div class="row">
-   <button class="k" data-v="0"><b>🔇</b>靜音</button>
-   <button class="k" data-c="阿聲停止"><b>⏹</b>停止</button>
-   <button class="k" data-v="100"><b>📢</b>最大聲</button>
-  </div>
-  <div class="hint" style="text-align:center;margin-top:10px">音量 <b id="vol">50</b>%（手機音量＝音箱音量）</div>
+  <div class="art empty" id="art"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+  <div class="meta"><div class="tt"><h2 id="nt">還沒播放</h2><p id="na">在下面搜尋 Apple Music</p></div></div>
 
-  <div class="sec">
-   <h3>⏰ 鬧鐘</h3>
-   <div class="al"><input type="time" id="at" value="07:00"><button class="go" id="setal">設定鬧鐘</button></div>
-   <div class="days" id="days"></div>
-   <div class="cur">鬧鐘音樂：<b id="almusic">（還沒選，響的是 iPhone 鬧鈴）</b><br>鬧鐘響時，鎖定畫面上按「停止」就能按掉，不用出聲。</div>
-   <div class="al" style="margin-top:10px"><button class="sm" id="pickal" style="flex:1">🎵 用正在播放的歌當鬧鐘音樂</button><button class="sm" id="clock">打開時鐘</button></div>
+  <div class="transport">
+    <button data-c="阿聲上一首" aria-label="上一首"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="pp" data-c="阿聲播放暫停" aria-label="播放或暫停"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l6-4.2V9.2zM14 5h2.5v14H14zm4 0h2.5v14H18z" opacity=".95"/></svg></button>
+    <button data-c="阿聲下一首" aria-label="下一首"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+  </div>
+  <div class="vol">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9z"/></svg>
+    <input type="range" id="vol" min="0" max="100" step="5" aria-label="音量">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
   </div>
 
-  <details class="sec"><summary>這台音箱還能做什麼（全部功能）</summary>
-   <ul class="feat">
-    <li><b>這個遙控器（打字、不用說話）</b>：搜尋 Apple Music 播放、播放/暫停、上一首/下一首、音量、停止、隨機、連到音箱、設定鬧鐘＋鬧鐘音樂。</li>
-    <li><b>打字給 Siri</b>（按住 iPhone 右側按鈕）：<code>播放五月天的倔強</code>、<code>明天早上7點叫我</code>、<code>10分鐘後提醒我關火</code>、<code>大聲一點</code>、<code>這首歌叫什麼</code>。聲音會從音箱出來。</li>
-    <li><b>音箱本身（對它說「Hey Google」）</b>：天氣、計時器、鬧鐘、新聞、單位換算、翻譯、播 YouTube Music、Podcast、白噪音、控制家裡的智慧家電、廣播（傳話到其他 Google 音箱）、找手機（讓手機響）。</li>
-    <li><b>藍牙喇叭</b>：手機在附近就自動連；任何 App 的聲音（Apple Music、Podcast、YouTube、影片）都可以從音箱出來。</li>
-    <li><b>12/15 之後</b>：Google 的 Gemini 版本上線台灣，聽中文更準，Claude 會幫你切換並測試。</li>
-   </ul>
-  </details>
- </div>
+  <h3>搜尋</h3>
+  <form class="search" id="ask">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="歌名、歌手，或按鍵盤上的 🎤 用說的" enterkeyhint="search" autocomplete="off">
+  </form>
+  <div class="list" id="res"></div>
+
+  <div id="recentBox"><h3>最近播放</h3><div class="recent" id="recent"></div></div>
+
+  <h3>鬧鐘</h3>
+  <div class="card">
+    <div class="time"><input type="time" id="at" value="07:00" aria-label="鬧鐘時間"></div>
+    <div class="days" id="days"></div>
+    <button class="btn" id="setal">加入鬧鐘</button>
+    <div class="almusic">
+      <img id="alimg" alt="">
+      <div class="tt"><small>鬧鐘響時，音箱播放</small><b id="almusic">還沒選（響 iPhone 鬧鈴）</b></div>
+      <button class="icb" id="pickal" aria-label="用正在播放的歌當鬧鐘音樂" title="用正在播放的歌"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    </div>
+    <p class="hint" style="padding:10px 0 0">搜尋結果每首歌旁邊的 🔔 也能直接設成鬧鐘音樂。鬧鐘響時，在鎖定畫面按「停止」就能關掉，不用出聲。</p>
+  </div>
+
+  <h3>這台音箱可以做的事</h3>
+  <div class="card"><ul class="feat">
+    <li><span class="ic">⌨️</span><div><b>打字下指令（這個遙控器）</b>搜尋並播放 Apple Music、播放/暫停、上一首/下一首、音量、加入鬧鐘與鬧鐘音樂。它不用聽你說話，所以不會聽錯。</div></li>
+    <li><span class="ic">🔊</span><div><b>任何 App 的聲音都從音箱出來</b>按右上角的按鈕選「Elaine 房間」，Apple Music、Podcast、YouTube、影片都會改從音箱播放。手機在附近就能用，連什麼網路都可以。</div></li>
+    <li><span class="ic">💬</span><div><b>打字給 Siri</b>按住 iPhone 右側按鈕後輸入，例如：「10 分鐘後提醒我關火」、「明天 7 點叫我」、「這首歌叫什麼」。</div></li>
+    <li><span class="ic">🗣️</span><div><b>對音箱說「Hey Google」</b>可以問天氣、新聞，設計時器、鬧鐘，翻譯，播 YouTube Music，放白噪音，控制家裡的智慧家電，傳話到其他音箱，或讓手機響鈴找手機。</div></li>
+    <li><span class="ic">✨</span><div><b>12/15 起</b>Google 的 Gemini 版本開放台灣，中文會聽得更準。Claude 會幫你切換並測試。</div></li>
+  </ul></div>
+  <p class="foot">按下按鈕後會短暫跳到「捷徑」再自動回來，這是 iPhone 執行指令的方式。<br>曲目資料來自 Apple Music 公開目錄。</p>
 </div>
+<audio id="routeAudio" x-webkit-airplay="allow" preload="none" playsinline></audio>
+<div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
 const LS={g:(k,d)=>{try{const v=localStorage.getItem('rm_'+k);return v==null?d:JSON.parse(v)}catch{return d}},s:(k,v)=>localStorage.setItem('rm_'+k,JSON.stringify(v))};
 const HOME=location.href.split('#')[0].split('?')[0];
-function toast(m,ms=2400){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),ms)}
-// 執行 iPhone 捷徑；跑完自動回到遙控器
+let tt;function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 function run(name,text){
   const p=new URLSearchParams({name,input:'text',text:text||'-','x-success':HOME+'?ok='+encodeURIComponent(name),'x-error':HOME+'?err='+encodeURIComponent(name),'x-cancel':HOME});
-  LS.s('pending',{name,at:Date.now()});
   location.href='shortcuts://x-callback-url/run-shortcut?'+p.toString().replace(/\+/g,'%20');
 }
-// 回來時顯示結果
+const NAMES={'阿聲播放':'正在播放','阿聲播放暫停':'播放／暫停','阿聲上一首':'上一首','阿聲下一首':'下一首','阿聲停止':'已停止','阿聲音量':'音量已調整','阿聲鬧鐘':'鬧鐘已加入','阿聲重複鬧鐘':'重複鬧鐘已加入','阿聲鬧鐘音樂':'鬧鐘音樂已設定'};
 (function(){const u=new URLSearchParams(location.search);
-  if(u.get('ok')){$('#led').classList.add('on');toast('✓ '+u.get('ok')+(u.get('result')?'：'+u.get('result'):''))}
-  if(u.get('err')){toast('✗ '+u.get('err')+' 沒有成功'+(u.get('errorMessage')?'：'+u.get('errorMessage'):''),4000);$('#setup').style.display='block'}
+  if(u.get('ok')){LS.s('okAt',Date.now());toast('✓ '+(NAMES[u.get('ok')]||u.get('ok')))}
+  if(u.get('err'))toast('沒有成功：'+(u.get('errorMessage')||'請再按一次'),4000);
   if(u.toString())history.replaceState(null,'',HOME);
+  if(Date.now()-LS.g('okAt',0)<3600e3)$('#dot').classList.add('on');
 })();
-let last=LS.g('now',null);
-function showNow(x){if(!x)return;$('#nt').textContent=x.t;$('#na').textContent=x.a;$('#art').src=x.img||''}
-showNow(last);
-let found=[];
-$('#ask').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').blur();
-  $('#res').innerHTML='<div class="hint">在 Apple Music 找「'+q.replace(/</g,'')+'」…</div>';
-  try{
-    const d=await itunes({term:q,country:'tw',entity:'song',limit:'6'});found=d.results||[];
-    $('#res').innerHTML='';
-    if(!found.length){$('#res').innerHTML='<div class="hint">找不到，換個寫法試試（例如加上歌手英文名）。</div>';return}
-    found.forEach((s,i)=>{const el=document.createElement('div');el.className='r';
-      el.innerHTML=`<img src="${s.artworkUrl100}"><div class="info"><div class="t"></div><div class="a"></div></div><button aria-label="播放">▶</button>`;
-      el.querySelector('.t').textContent=s.trackName;el.querySelector('.a').textContent=s.artistName+' · '+s.collectionName;
-      el.querySelector('button').onclick=()=>play(i);$('#res').append(el)});
-  }catch(err){$('#res').innerHTML='<div class="hint">網路不通，稍後再試。</div>'}
-};
-// Apple 搜尋：先用 fetch，被瀏覽器擋就改用 JSONP（Apple 官方支援 callback）
+function big(u){return (u||'').replace(/\/\d+x\d+bb\./,'/600x600bb.')}
+function showNow(x){if(!x)return;$('#nt').textContent=x.t;$('#na').textContent=x.a;
+  const a=$('#art');a.classList.remove('empty');a.innerHTML='';a.style.backgroundImage=`url("${big(x.img)}")`;$('#amb').style.backgroundImage=`url("${big(x.img)}")`;}
+showNow(LS.g('now',null));
+// 播放裝置：叫出 iPhone 系統的播放裝置選單，選「Elaine 房間」後整支手機的聲音都改從音箱出來
+const ra=$('#routeAudio');
+const silent='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+$('#route').onclick=()=>{if(ra.webkitShowPlaybackTargetPicker){if(!ra.src)ra.src=silent;ra.webkitShowPlaybackTargetPicker()}else toast('在 iPhone 上：控制中心 → 音樂卡片右上角 → 選 Elaine 房間',4500)};
+// Apple Music 搜尋（iPhone 不能帶 media=music，會被轉址到 App）
 async function itunes(params){const u='https://itunes.apple.com/search?'+new URLSearchParams(params);
   try{const r=await fetch(u);if(r.ok)return await r.json()}catch(e){}
   return new Promise((ok,no)=>{const cb='cb'+Date.now();const sc=document.createElement('script');
     window[cb]=d=>{delete window[cb];sc.remove();ok(d)};sc.onerror=()=>{sc.remove();no(new Error('net'))};
     sc.src=u+'&callback='+cb;document.head.append(sc);setTimeout(()=>no(new Error('timeout')),12000)})}
-function songText(s){return s.trackName+' '+s.artistName}
-function play(i){const s=found[i];const now={t:s.trackName,a:s.artistName,img:s.artworkUrl100.replace('100x100','300x300')};LS.s('now',now);showNow(now);run('阿聲播放',songText(s))}
+let found=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="#fa2d48"><path d="M8 5v14l11-7z"/></svg>';
+const BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+function row(s,i){return `<div class="row"><img src="${esc(s.artworkUrl100)}" alt="" loading="lazy"><div class="tt"><b>${esc(s.trackName)}</b><span>${esc(s.artistName)} · ${esc(s.collectionName||'')}</span></div><button class="act" data-al="${i}" aria-label="設為鬧鐘音樂">${BELL}</button><button class="act" data-p="${i}" aria-label="播放">${PLAY}</button></div>`}
+$('#ask').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').blur();
+  $('#res').innerHTML='<p class="hint">在 Apple Music 搜尋中…</p>';
+  try{const d=await itunes({term:q,country:'tw',entity:'song',limit:'8'});found=d.results||[];
+    $('#res').innerHTML=found.length?found.map(row).join(''):'<p class="hint">找不到，換個寫法試試，例如加上歌手的英文名字。</p>';
+  }catch(err){$('#res').innerHTML='<p class="hint">網路不通，稍後再試。</p>'}};
+$('#res').onclick=e=>{const p=e.target.closest('[data-p]'),a=e.target.closest('[data-al]');
+  if(p)play(found[+p.dataset.p]);if(a)setAlarmMusic(found[+a.dataset.al])};
+function songObj(s){return{t:s.trackName,a:s.artistName,img:s.artworkUrl100,q:s.trackName+' '+s.artistName}}
+function play(s){const n=songObj(s);LS.s('now',n);showNow(n);
+  const r=LS.g('recent',[]).filter(x=>x.q!==n.q);r.unshift(n);LS.s('recent',r.slice(0,12));run('阿聲播放',n.q)}
+function renderRecent(){const r=LS.g('recent',[]);$('#recentBox').style.display=r.length?'':'none';
+  $('#recent').innerHTML=r.map((x,i)=>`<button data-r="${i}"><img src="${esc(big(x.img))}" alt="" loading="lazy"><b>${esc(x.t)}</b><span>${esc(x.a)}</span></button>`).join('')}
+renderRecent();
+$('#recent').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const x=LS.g('recent',[])[+b.dataset.r];
+  LS.s('now',x);showNow(x);run('阿聲播放',x.q)};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
-let vol=LS.g('vol',50);$('#vol').textContent=vol;
-function setVol(v){vol=Math.max(0,Math.min(100,v));LS.s('vol',vol);$('#vol').textContent=vol;run('阿聲音量',String(vol/100))}
-document.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>setVol(vol+ +b.dataset.dv));
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setVol(+b.dataset.v));
-// 鬧鐘
-const D=['日','一','二','三','四','五','六'];const sel=LS.g('days',[]);
-D.forEach((d,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" value="${i}" ${sel.includes(i)?'checked':''}><span>${d}</span>`;$('#days').append(l)});
+const vr=$('#vol');vr.value=LS.g('vol',50);const paint=()=>vr.style.setProperty('--p',vr.value+'%');paint();
+vr.oninput=paint;vr.onchange=()=>{LS.s('vol',+vr.value);run('阿聲音量',String(vr.value/100))};
+const D=['日','一','二','三','四','五','六'],EN=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const sel=LS.g('days',[]);
+$('#days').innerHTML=D.map((d,i)=>`<label><input type="checkbox" value="${i}" ${sel.includes(i)?'checked':''}><span>${d}</span></label>`).join('');
 $('#days').onchange=()=>LS.s('days',[...document.querySelectorAll('#days input:checked')].map(x=>+x.value));
 $('#at').value=LS.g('at','07:00');$('#at').onchange=()=>LS.s('at',$('#at').value);
-const EN=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
 $('#setal').onclick=()=>{const ds=[...document.querySelectorAll('#days input:checked')].map(x=>EN[+x.value]);
   if(ds.length)run('阿聲重複鬧鐘',$('#at').value+'|'+ds.join(','));else run('阿聲鬧鐘',$('#at').value)};
-const am=LS.g('alm',null);if(am)$('#almusic').textContent=am;
-$('#pickal').onclick=()=>{const n=LS.g('now',null);if(!n){toast('先搜尋並播放一首歌');$('#q').focus();return}const t=n.t+' — '+n.a;LS.s('alm',t);$('#almusic').textContent=t;run('阿聲鬧鐘音樂',n.t+' '+n.a)};
-$('#clock').onclick=()=>location.href='clock-alarm://';
+function showAlm(){const m=LS.g('alm2',null);if(m){$('#almusic').textContent=m.t+' — '+m.a;$('#alimg').src=m.img}}
+showAlm();
+function setAlarmMusic(s){const n=songObj(s);LS.s('alm2',n);showAlm();run('阿聲鬧鐘音樂',n.q)}
+$('#pickal').onclick=()=>{const n=LS.g('now',null);if(!n){toast('先搜尋一首歌，按 🔔 就能設成鬧鐘音樂');$('#q').focus();return}
+  LS.s('alm2',n);showAlm();run('阿聲鬧鐘音樂',n.q)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
